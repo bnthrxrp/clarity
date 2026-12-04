@@ -41,8 +41,10 @@ examples/  tests/  docs/review-v2.md
 ## Instalação
 
 ```bash
-cp -r data-viz ~/.claude/skills/
+git clone https://github.com/bnthrxrp/dataviz.git ~/.claude/skills/data-viz
 ```
+
+A pasta de destino **precisa** se chamar `data-viz` (o nome da skill no `SKILL.md`), não `dataviz` (o nome do repositório): o agente identifica a skill pelo nome e `tests/validate_skill.py` falha se pasta e nome divergirem.
 
 `assets/mpl_helpers.py` requer matplotlib ≥ 3.6 apenas se o usuário for executar o código.
 
