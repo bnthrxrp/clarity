@@ -1,7 +1,7 @@
 ---
 name: data-viz
 description: Use when choosing a chart type, building a chart or dashboard (Power BI, Excel, Tableau, matplotlib, seaborn, plotly), or critiquing an existing visualization. Also use on symptoms such as spaghetti line charts, too many pie slices, truncated or misleading axes, dual axes, 3D charts, rainbow or red-green palettes, cluttered dashboards, unreadable labels, or questions like "which chart should I use", "is this chart misleading", "how do I show this to the board". Not for writing DAX measures, data preparation, slide layout, or designing the underlying data model.
-license: Proprietary - internal use
+license: MIT
 metadata:
   version: "2.0.0"
   owner: analytics-engineering
