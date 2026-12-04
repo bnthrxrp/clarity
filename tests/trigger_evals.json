@@ -1,0 +1,22 @@
+[
+  {"query": "qual gráfico usar para mostrar participação de mercado por marca?", "should_trigger": true},
+  {"query": "esse gráfico de barras com eixo começando em 50 está enganando?", "should_trigger": true},
+  {"query": "make a matplotlib chart of monthly sales by region", "should_trigger": true},
+  {"query": "meu gráfico de linhas com 15 séries virou um espaguete, o que faço?", "should_trigger": true},
+  {"query": "monta o layout de um dashboard executivo de vendas no Power BI", "should_trigger": true},
+  {"query": "is a dual axis chart ok for revenue and units?", "should_trigger": true},
+  {"query": "paleta de cores acessível para daltônicos em gráfico de status", "should_trigger": true},
+  {"query": "a diretoria quer pizza 3D, como convencer do contrário?", "should_trigger": true},
+  {"query": "critique this Tableau chart screenshot", "should_trigger": true},
+  {"query": "como mostrar distribuição de tempo de entrega?", "should_trigger": true},
+  {"query": "escreve a medida DAX de market share", "should_trigger": false},
+  {"query": "modela fato e dimensão para vendas e metas", "should_trigger": false},
+  {"query": "limpa esse CSV com Power Query", "should_trigger": false},
+  {"query": "monta um deck de 10 slides sobre o projeto", "should_trigger": false},
+  {"query": "o que significa MAT no PMB?", "should_trigger": false},
+  {"query": "calcula a correlação entre preço e volume", "should_trigger": false},
+  {"query": "design a logo for our analytics team", "should_trigger": false},
+  {"query": "write SQL to aggregate revenue by month", "should_trigger": false},
+  {"query": "faz uma página web de landing para o produto", "should_trigger": false},
+  {"query": "resuma esse relatório em 5 bullets", "should_trigger": false}
+]

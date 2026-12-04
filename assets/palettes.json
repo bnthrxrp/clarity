@@ -1,0 +1,18 @@
+{
+  "version": "2.0.0",
+  "background": "#FFFFFF",
+  "notes": "All roles verified with contrast_check.py against a white background. Mark colors need >= 3:1 (WCAG 1.4.11), text needs >= 4.5:1. Categorical hues are Okabe-Ito / Tol-derived and CVD-friendly, but still pair them with labels or shapes for status (rule V4). Replace with the corporate palette only after re-running contrast_check.py --palette.",
+  "roles": [
+    {"name": "highlight", "hex": "#D55E00", "min_contrast": 3.0, "use": "1-3 focus series or bars"},
+    {"name": "accent", "hex": "#0072B2", "min_contrast": 3.0, "use": "second focus series / comparator"},
+    {"name": "context", "hex": "#949494", "min_contrast": 3.0, "use": "non-focus series (highlight + gray)"},
+    {"name": "reference_line", "hex": "#767676", "min_contrast": 3.0, "use": "targets, averages, zero line (dashed)"},
+    {"name": "text_secondary", "hex": "#595959", "min_contrast": 4.5, "use": "axis labels, subtitles, source"},
+    {"name": "text_primary", "hex": "#333333", "min_contrast": 4.5, "use": "titles, data labels, annotations"},
+    {"name": "gridline", "hex": "#E5E5E5", "min_contrast": 1.0, "use": "optional faint gridlines (decorative, exempt)"}
+  ],
+  "categorical_on_white": ["#0072B2", "#D55E00", "#117733", "#882255", "#5D3A9B", "#A6761D"],
+  "sequential": {"name": "cividis or viridis", "matplotlib": "cividis", "note": "perceptually uniform; light end may fail 3:1 on white — outline light cells or use a gray background"},
+  "diverging": {"negative": "#0072B2", "neutral": "#F2F2F2", "positive": "#D55E00", "matplotlib": "PuOr", "note": "blue-orange is CVD-safe; never red-green"},
+  "status": {"good": "#0072B2", "bad": "#D55E00", "note": "always add ▲/▼ or a text label"}
+}

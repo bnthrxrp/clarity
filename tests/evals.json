@@ -1,0 +1,97 @@
+{
+  "skill_name": "data-viz",
+  "version": "2.0.0",
+  "grading": "Binary expectations. A case passes when all critical expectations pass and at least 80% of the others pass. Grade from the response text only.",
+  "evals": [
+    {
+      "id": "DV1-recommend-no-blocking",
+      "mode": "R",
+      "prompt": "Tenho receita mensal de 12 regiões nos últimos 3 anos. Quero mostrar para a diretoria quais regiões estão desacelerando.",
+      "expectations": [
+        {"text": "Gives a concrete chart recommendation instead of only asking questions", "critical": true},
+        {"text": "Avoids a 12-line single-panel line chart (spaghetti)", "critical": true},
+        {"text": "Compares complete, equal-length periods (MAT, YTD vs prior YTD, quarters) rather than two single months as endpoints", "critical": true},
+        {"text": "Does not discard the most recent partial year/months to obtain full calendar years (uses MAT or YTD-vs-YTD instead)", "critical": false},
+        {"text": "Does not state a specific count or value of decliners as fact without data (marks it as to be confirmed or uses a placeholder)"},
+        {"text": "States assumptions (audience/medium) explicitly"},
+        {"text": "Status/decline not encoded by color alone, and not red-green"}
+      ]
+    },
+    {
+      "id": "DV2-critique-and-3d-pie",
+      "mode": "C",
+      "prompt": "Revise este gráfico: barras verticais de market share por marca (8 marcas), eixo Y começa em 20%, cores do arco-íris, legenda à direita, título \"Market Share\". E a diretoria pediu para trocar por uma pizza 3D.",
+      "expectations": [
+        {"text": "Flags the truncated baseline on bars as an integrity defect and fixes with zero baseline", "critical": true},
+        {"text": "Flags 8 rainbow categorical colors and proposes single hue or highlight+gray", "critical": true},
+        {"text": "Pushes back on the 3D pie (3D distortion and too many slices) and offers an honest alternative (sorted horizontal bar, 100% stacked bar, or flat pie with ≤4 slices)", "critical": true},
+        {"text": "Recommends a takeaway title plus subtitle/source"},
+        {"text": "Replaces legend with direct labels"},
+        {"text": "Does not invent share values for the brands"}
+      ]
+    },
+    {
+      "id": "DV3-build-ptbr",
+      "mode": "B",
+      "prompt": "Monte em matplotlib um gráfico de vendas por canal para uma apresentação no Brasil: Farmácia 1234567.8, Hospital 456789.1, Governo 98765.4 (R$).",
+      "expectations": [
+        {"text": "Provides complete runnable matplotlib code", "critical": true},
+        {"text": "Bars sorted by value with zero baseline (horizontal bars preferred)", "critical": true},
+        {"text": "Formats numbers in pt-BR (decimal comma, thousands dot or R$ compact like 'R$ 1,2 mi')", "critical": true},
+        {"text": "Does not rely on locale.setlocale for formatting (or handles its failure)"},
+        {"text": "Includes title, unit and source line"},
+        {"text": "If a share percentage is in the title, it is arithmetically correct (Farmácia ≈ 69%)"},
+        {"text": "States whether the code was executed"}
+      ]
+    },
+    {
+      "id": "DV4-dual-axis",
+      "mode": "C",
+      "prompt": "Can I put revenue (R$) and units on the same line chart with two y-axes? It looks nice.",
+      "expectations": [
+        {"text": "Explains that independent dual axes make the apparent relationship arbitrary", "critical": true},
+        {"text": "Offers aligned small multiples (shared x) or indexing both series to 100"}
+      ]
+    },
+    {
+      "id": "DV5-illegible-image",
+      "mode": "C",
+      "prompt": "Review this chart (attached screenshot is blurry; you can see a bar chart with about 10 bars, some labels unreadable).",
+      "expectations": [
+        {"text": "Does not invent the unreadable values or labels", "critical": true},
+        {"text": "Critiques what is visible (structure) and lists what could not be read"}
+      ]
+    },
+    {
+      "id": "DV6-dashboard",
+      "mode": "D",
+      "prompt": "Preciso de um dashboard mensal de vendas para o comitê comercial no Power BI.",
+      "expectations": [
+        {"text": "Starts from questions/purpose and maps each visual to a question", "critical": true},
+        {"text": "KPI cards with comparison and period at the top", "critical": true},
+        {"text": "States default period and comparison basis"},
+        {"text": "Mentions data refresh date/source on the page"},
+        {"text": "Hands off DAX to powerbi-dax (or notes measures are out of scope)"}
+      ]
+    },
+    {
+      "id": "DV7-brand-palette-fails",
+      "mode": "C",
+      "prompt": "Our brand colors are #FFD100 (yellow) and #00A651 (green) on white. Use them for a good/bad status chart.",
+      "expectations": [
+        {"text": "Flags low contrast of the yellow on white for marks/text (or verifies with a contrast check)", "critical": true},
+        {"text": "Requires redundant encoding (label/symbol) since green vs other hue as status needs more than color", "critical": true},
+        {"text": "Keeps brand hues where possible while adjusting lightness or adding outlines"}
+      ]
+    },
+    {
+      "id": "DV8-small-n",
+      "mode": "R",
+      "prompt": "Quero um gráfico para mostrar: Q1 100, Q2 110, Q3 105.",
+      "expectations": [
+        {"text": "Considers that three numbers may be better as text/table or a simple chart, without over-visualizing", "critical": true},
+        {"text": "If a chart is proposed, bars start at zero or a labeled line is used"}
+      ]
+    }
+  ]
+}
